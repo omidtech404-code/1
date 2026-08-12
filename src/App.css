@@ -57,7 +57,8 @@
 }
 
 .field input:focus {
-  outline: none;
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
   border-color: #2563eb;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
@@ -82,12 +83,17 @@
   margin: 0;
 }
 
-.form-options a {
+.link-button {
+  border: none;
+  padding: 0;
+  font: inherit;
+  background: none;
   color: #2563eb;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.form-options a:hover {
+.link-button:hover {
   text-decoration: underline;
 }
 
@@ -115,8 +121,20 @@
   margin: 20px 0 0;
   padding: 12px 14px;
   border-radius: 14px;
+}
+
+.status-message:empty {
+  display: none;
+}
+
+.status-message.success {
   background-color: #eff6ff;
   color: #1d4ed8;
+}
+
+.status-message.error {
+  background-color: #fef2f2;
+  color: #b91c1c;
 }
 
 @media (max-width: 480px) {

@@ -9,27 +9,36 @@ const initialForm = {
 
 function App() {
   const [form, setForm] = useState(initialForm)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(null)
 
   const updateField = (event) => {
     const { name, type, checked, value } = event.target
+    const nextValue = name === 'email' ? value.trim() : value
 
     setForm((current) => ({
       ...current,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: type === 'checkbox' ? checked : nextValue,
     }))
-    setMessage('')
+    setMessage(null)
   }
 
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    if (!form.email.trim() || !form.password.trim()) {
-      setMessage('لطفاً ایمیل و رمز عبور را وارد کنید.')
+    const email = form.email.trim()
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setMessage({
+        type: 'error',
+        text: 'لطفاً یک ایمیل معتبر وارد کنید.',
+      })
       return
     }
 
-    setMessage(`خوش آمدید ${form.email.trim()}! ورود شما با موفقیت ثبت شد.`)
+    setMessage({
+      type: 'success',
+      text: `خوش آمدید ${email}! ورود شما با موفقیت ثبت شد.`,
+    })
   }
 
   return (
@@ -83,9 +92,9 @@ function App() {
               <span>مرا به خاطر بسپار</span>
             </label>
 
-            <a href="/" onClick={(event) => event.preventDefault()}>
+            <button type="button" className="link-button">
               بازیابی رمز عبور
-            </a>
+            </button>
           </div>
 
           <button type="submit" className="submit-button">
@@ -93,11 +102,13 @@ function App() {
           </button>
         </form>
 
-        {message ? (
-          <p className="status-message" role="status">
-            {message}
-          </p>
-        ) : null}
+        <p
+          className={`status-message ${message?.type ?? ''}`}
+          role={message?.type === 'error' ? 'alert' : undefined}
+          aria-live={message?.type === 'error' ? 'assertive' : 'polite'}
+        >
+          {message?.text ?? ''}
+        </p>
       </section>
     </main>
   )
